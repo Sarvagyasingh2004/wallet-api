@@ -7,9 +7,9 @@
     "node": "^24.12.0 || >=26"
   },
   "scripts": {
-    "start": "node --env-file-if-exists=.env src/server.ts",
-    "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "setup": "node scripts/setup.js",
+    "start": "node --max-http-header-size=8192 --env-file-if-exists=.env src/server.js",
+    "test": "node --test"
   },
   "dependencies": {
     "express": "^5.0.0",
@@ -17,11 +17,6 @@
     "helmet": "^8.0.0"
   },
   "devDependencies": {
-    "@types/express": "^5.0.0",
-    "@types/node": "^24.0.0",
-    "@types/supertest": "^6.0.0",
-    "supertest": "^7.0.0",
-    "typescript": "~5.9.3",
-    "vitest": "^4.0.0"
+    "supertest": "^7.0.0"
   }
 }
